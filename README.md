@@ -22,6 +22,13 @@ developed by the research applications labratory at NCAR.<br/>
 <code>Documentation: https://ral.ucar.edu/projects/wrf_hydro/overview</code><br/>
 <code>Repository: https://github.com/NCAR/wrf_hydro_nwm_public</code>
 
+**MPAS-Atmosphere**:
+MPAS-Atmosphere is the atmospheric component of the Model for Prediction
+Across Scales (MPAS) developed by the Mesoscale and Microscale Meteorology
+Laboratory at NCAR.<br/>
+<code>Documentation: https://www.mmm.ucar.edu/models/mpas</code><br/>
+<code>Repository: https://github.com/NCAR/MPAS-Model-NUOPC-dev</code>
+
 ## SSH keys
 We are using ssh URLs for cloning submodules, so you will
 need to ensure that you have added your public SSH key from
@@ -65,6 +72,20 @@ run `./build.sh --help`. NLC.exe will be installed into src/driver.
 ```
 $ ./build.sh
 ```
+
+## Known Issues
+
+**MPAS: `git fetch` occasionally fails with an SSL timeout during the build**
+Each time MPAS-Atmosphere builds, it runs `checkout_externals`, which contacts
+GitHub to fetch the MMM-physics and UGWP repositories, even when they are
+already downloaded. If the network connection to GitHub is slow or
+unavailable, the build stops with an error like:
+```
+fatal: unable to access 'https://github.com/NCAR/MMM-physics.git/': SSL connection timeout
+```
+This is a known issue in MPAS, not in NLC. To continue, rerun `./build.sh --continue`
+without cleaning. If you build on compute nodes that have no internet access,
+build on a login node instead.
 
 ## Run Instructions
 

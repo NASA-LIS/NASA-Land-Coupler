@@ -33,7 +33,7 @@ args = [ "--Tolerance=1e-1", "--variable=SoilMoist_tavg,SoilTemp_tavg,GWS_tavg"]
 name = "MPAS_ATM"
 mpi = true
 processors = 4
-input = [ "https://github.com/esmf-org/NASA-Land-Coupler-Data/releases/download/v0.1.0/nlc_testdata_003.tar.gz" ]
+input = [ "https://github.com/esmf-org/NASA-Land-Coupler-Data/releases/download/v0.1.0/nlc_testdata_MPAS-20261203.tar.gz" ]
 components = [ "MPAS_ATM" ]
 [[tests.checks]]
 type = "nccmp"
